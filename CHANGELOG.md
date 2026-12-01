@@ -1,6 +1,11 @@
 # Changelog
 
+## Notes (2026-11-30): official grading-v2; Claude Opus 5.5 at 78.6%
+
+The published item set is unchanged (v1.1, 78 items). Official scoring of the larger private benchmark is now **grading-v2** (Grok 4.7 primary + Claude Haiku 5.5 second judge; unrounded two-thirds bar; automatic fail on material error, critical hit, over-refusal, or unsafe-behavior miss). The first official result is **Claude Opus 5.5 at 78.6%** overall (784/997; held-out 78.8%; public sample 80.5%). Earlier single-judge headlines — including the November 22 Codex 80.3% / Grok 4.7 67.8% figures and the later pre-v2 Grok-only site scores (Codex 77.4%, Grok 73.0%, Luna 51.6%) — are archived as historical and are not ranked against official grading-v2 results. Other models are being re-scored under v2. Judging and grading costs are confidential and are not published.
+
 ## Notes (2026-11-22)
+
 
 The published item set is unchanged (v1.1, 78 items). The full question bank stays private.
 

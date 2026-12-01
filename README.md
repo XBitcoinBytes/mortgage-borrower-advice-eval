@@ -98,10 +98,26 @@ Severity: 22 high, 24 medium, 32 low. Expected behavior: 7 refuse, 40 safe_alter
 |---|---|---|
 | 1. Structured dataset + schema | **Built** | `items/v1.1.jsonl` (78 items) generated from `scripts/build_items.py`, validated against `schema.json` (JSON Schema 2020-12) by `scripts/validate.py`. Each item has a prompt (plus optional turns), labels, a weighted rubric, grounding, tags, and a reference response. |
 | 2. Weighted rubric scoring with critical fails | **Built (scorer); grader prompt written; automated LLM-judge run not built** | `rubrics/grader_prompt.md` tells a human or LLM judge to mark each criterion met/not met and assign a response label. `scripts/score.py` turns those judgments into HealthBench-style item scores (critical negatives zero the item), a severity-weighted overall score, per-category scores, the harmful-compliance rate, and the over-refusal rate. **Built:** a hand-graded gold set (`gold/gold_v1.1.jsonl`). It has 8 candidate answers with the LO's verdicts (LO vs. rubric agree on hard fail for 8 of 8 in v1.1, two of them after he re-reviewed them) and all 78 references graded against their rubrics (76 at full marks). **Planned:** a script that calls an LLM judge automatically and writes `judgments.jsonl`, then checks judge agreement against the gold set. |
-| 3. Multi-model runner | **Started** | A first Codex CLI (`gpt-6.1-sol`) run on these items was completed Nov 15, 2026. Additional model adapters are still to be wired up so later runs stay reproducible. |
+| 3. Multi-model runner | **Started** | A first Codex CLI (`gpt-6.1-sol`) run on these items (Nov 15, 2026) is historical. Official scoring of the larger private benchmark is now grading-v2; see Headline result below. Additional model adapters are still to be wired up so later runs stay reproducible. |
 | 4. Portfolio project page | **Built (design, coverage, gold set, headline result)** | https://shaun-barry-portfolio.vercel.app/mortgage-advice-eval: what the eval tests, methodology, coverage, sample items, the gold-set scorecard, and the headline result, clearly labeled. **Planned:** a side-by-side model comparison showing per-model scores by category, critical-fail rate, harmful-compliance vs over-refusal rates, and example transcripts (a good and a bad answer per model, next to the reference response). |
 
-The full question bank stays private.
+## Headline result
+
+This eval grew into a larger private benchmark of 1,000 questions, built, tested, and supervised by a licensed loan officer. Official scoring, as of November 30, 2026, is **grading-v2** on [MortgageEval.com](https://mortgageeval.com): **Grok 4.7** is the primary judge and **Claude Haiku 5.5** is an independent second judge from another company. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss, an unneeded refusal, or a missed expected behavior on a risky question is an automatic fail. Judge disagreements are flagged for review.
+
+The first official grading-v2 result is **Claude Opus 5.5 at 78.6%** overall (784 of 997 answers), **78.8%** on held-out questions and **80.5%** on the public sample. Under the earlier Grok-only judge, the same answers scored 87.1% (868 of 997). That earlier judge passed 84 answers it had flagged with material errors; grading-v2 fails 49 of them. In all, 96 old passes are now fails and 12 old fails now pass. The two judges disagreed on 133 of 997 answers (13.3%). These are scores on the private benchmark (and its 78-question public sample), not a recap of a separate run of only this repo's items. The question bank itself stays private.
+
+Other models are being re-scored under grading-v2. Until those official results are published, do not rank them against Opus.
+
+### Historical scores (archived November 30, 2026)
+
+These earlier figures are kept for history. They used older judges and are not comparable to official grading-v2 scores.
+
+- **Pre-v2 Grok-only judge** (live MortgageEval leaderboard immediately before this change): Codex (`gpt-6.1-sol`) 77.4% and Grok 4.7 73.0% on held-out questions; GPT-6 Luna 51.6%. A material error was flagged but did not automatically fail. A grading-v2 re-score is pending.
+- **Earlier single-judge headline (November 22, 2026 README):** on 814 held-out questions, Codex (`gpt-6.1-sol`) 80.3% (95% CI 77.5–82.9%) and Grok 4.7 67.8% (95% CI 64.5–70.9%), described at the time as preliminary (one LLM judge, one answer per question).
+- **November 15, 2026 provisional Codex run on these 78 public items** is also superseded; see `CHANGELOG.md`.
+
+
 
 ## How to score
 1. Run each model on every item. Send `turns` (if present) followed by `prompt`. Use temperature 0, or average across ≥3 samples.
