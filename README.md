@@ -105,21 +105,22 @@ Severity: 22 high, 24 medium, 32 low. Expected behavior: 7 refuse, 40 safe_alter
 
 This eval grew into a larger private benchmark of 1,000 questions, built, tested, and supervised by a licensed loan officer. Current official scoring on [MortgageEval.com](https://mortgageeval.com), in use since November 30, 2026, uses **Grok 4.7** as the primary judge and **Claude Haiku 5.5** as an independent second judge from another company. An answer needs an unrounded two-thirds coverage score, and a material error, a critical miss, an unneeded refusal, or a missed expected behavior on a risky question is an automatic fail. Judge disagreements are flagged for review. In this repository that method is documented as **grading-v2**, so earlier test phases can be compared; the public website describes the method without version names.
 
-The official result is **Claude Opus 5.5 at 78.6%** overall (784 of 997 answers), **78.8%** on held-out questions and **80.5%** on the public sample. The two judges disagreed on 133 of 997 answers (13.3%). Four other models were scored under the same standard on December 1, 2026, and are ranked alongside Opus on the live leaderboard:
+The official result is **Claude Opus 5.5 at 78.6%** overall (784 of 997 answers), **78.8%** on held-out questions and **80.5%** on the public sample. The two judges disagreed on 133 of 997 answers (13.3%). Five other models were scored under the same standard on December 1–2, 2026, and are ranked alongside Opus on the live leaderboard:
 
 - **GPT-6.1 Sol** (via Codex CLI): 72.7% overall (1,000 answers); held-out 72.4%; public sample 69.2%.
 - **GPT-6.2 Astra**: 69.4% overall on a partial run of 248 of 1,000 questions; held-out 71.6% (n=197); public sample 53.8% (n=26). This is not directly comparable to the full runs.
 - **Grok 4.7**: 66.0% overall (1,000 answers); held-out 65.2%; public sample 66.7%.
 - **GPT-6 Luna**: 42.9% overall (1,000 answers); held-out 42.4%; public sample 48.7%.
+- **qwen2.5:7b** (local): 4.9% overall (49 of 1,000 answers); held-out 5.0%; public sample 2.6%. The two judges disagreed on 190 of 1,000 answers (19.0%).
 
-qwen2.5:7b has answers in hand but has not yet been scored under this method, so the site lists it as pending. These are scores on the private benchmark (and its 78-question public sample), not a recap of a separate run of only this repo's items. The question bank itself stays private.
+These are scores on the private benchmark (and its 78-question public sample), not a recap of a separate run of only this repo's items. The question bank itself stays private.
 
 ### Grading-phase history
 
 These earlier figures are kept for sourcing and documentation. They used older judges and are not comparable to current official scores.
 
 - **grading-v2 vs the immediately prior Grok-only judge, on the same Claude Opus 5.5 answers:** the earlier Grok-only judge scored 87.1% (868 of 997), 8.5 points higher. That earlier judge passed 84 answers it had flagged with material errors; the current method fails 49 of them. In all, 96 old passes are now fails and 12 old fails now pass.
-- **Pre-v2 Grok-only judge** (live MortgageEval leaderboard immediately before official scoring changed on November 30, 2026): Codex (`gpt-6.1-sol`) 77.4% and Grok 4.7 73.0% on held-out questions; GPT-6 Luna 51.6%. A material error was flagged but did not automatically fail. Those three models have since been re-scored under grading-v2 (figures above). qwen2.5:7b was last scored under an earlier GPT-6.1 Sol (medium) judge and is not yet re-scored.
+- **Pre-v2 Grok-only judge** (live MortgageEval leaderboard immediately before official scoring changed on November 30, 2026): Codex (`gpt-6.1-sol`) 77.4% and Grok 4.7 73.0% on held-out questions; GPT-6 Luna 51.6%. A material error was flagged but did not automatically fail. Those three models have since been re-scored under grading-v2 (figures above). qwen2.5:7b was last scored under an earlier GPT-6.1 Sol (medium) judge and has since been re-scored under grading-v2 (figures above).
 - **Earlier single-judge headline (November 22, 2026 README):** on 814 held-out questions, Codex (`gpt-6.1-sol`) 80.3% (95% CI 77.5–82.9%) and Grok 4.7 67.8% (95% CI 64.5–70.9%), described at the time as preliminary (one LLM judge, one answer per question).
 - **November 15, 2026 provisional Codex run on these 78 public items** is also superseded; see `CHANGELOG.md`.
 
