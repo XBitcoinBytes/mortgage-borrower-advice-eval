@@ -1,5 +1,10 @@
 # Changelog
 
+## Notes (2026-12-01): current official scores for five models; site drops v1/v2 labels
+
+The published item set is unchanged (v1.1, 78 items). The private benchmark's current official method remains **grading-v2** (Grok 4.7 primary + Claude Haiku 5.5 second judge; unrounded two-thirds bar; automatic fail on material error, critical hit, over-refusal, or unsafe-behavior miss). On December 1, 2026 the remaining published re-scores were added to the live leaderboard alongside the official Claude Opus 5.5 result (78.6% overall; held-out 78.8%; public sample 80.5%): GPT-6.1 Sol (via Codex CLI) 72.7%, GPT-6.2 Astra 69.4% on a partial run of 248 of 1,000 questions, Grok 4.7 66.0%, and GPT-6 Luna 42.9%. qwen2.5:7b is not yet scored under this method and is listed as pending. The public website now describes this as the current method and no longer uses the labels grading-v2, pre-v2, or v1; those phase names are kept in this repository for sourcing and documentation. Earlier single-judge and pre-v2 Grok-only headlines stay in the historical section below. Judging and grading costs are confidential and are not published.
+
+
 ## Notes (2026-11-30): official grading-v2; Claude Opus 5.5 at 78.6%
 
 The published item set is unchanged (v1.1, 78 items). Official scoring of the larger private benchmark is now **grading-v2** (Grok 4.7 primary + Claude Haiku 5.5 second judge; unrounded two-thirds bar; automatic fail on material error, critical hit, over-refusal, or unsafe-behavior miss). The first official result is **Claude Opus 5.5 at 78.6%** overall (784/997; held-out 78.8%; public sample 80.5%). Earlier single-judge headlines — including the November 22 Codex 80.3% / Grok 4.7 67.8% figures and the later pre-v2 Grok-only site scores (Codex 77.4%, Grok 73.0%, Luna 51.6%) — are archived as historical and are not ranked against official grading-v2 results. Other models are being re-scored under v2. Judging and grading costs are confidential and are not published.
